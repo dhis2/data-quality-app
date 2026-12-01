@@ -1,3 +1,18 @@
+# [100.1.0](https://github.com/dhis2/data-quality-app/compare/v100.0.1...v100.1.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* [DHIS2-22399] show full organisation unit names in result tables ([426a818](https://github.com/dhis2/data-quality-app/commit/426a818bf1f7ac7ad23d233483b0863a64fce78f))
+* [DHIS2-22399] widen organisation unit columns in outlier and follow-up tables ([badd86c](https://github.com/dhis2/data-quality-app/commit/badd86cbaa3da3adac4b066b99babf9543d380a3))
+
+
+### Features
+
+* [DHIS2-22399] add organisation unit hierarchy component and helpers ([73c8cd2](https://github.com/dhis2/data-quality-app/commit/73c8cd2506da31c21a6f2881df1eae05d690bf2d))
+* [DHIS2-22399] show organisation unit hierarchy in outlier and follow-up analysis ([4c54afa](https://github.com/dhis2/data-quality-app/commit/4c54afa68c07fededef8461a72633b52f83d162e))
+* [DHIS2-22399] show organisation unit hierarchy in validation rule analysis ([9ebbd83](https://github.com/dhis2/data-quality-app/commit/9ebbd83b8235b621bf2d3406b00b27301e754093))
+
 ## [100.0.1](https://github.com/dhis2/data-quality-app/compare/v100.0.0...v100.0.1) (2026-06-11)
 
 
