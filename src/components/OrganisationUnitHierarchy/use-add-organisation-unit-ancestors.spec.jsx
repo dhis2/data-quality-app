@@ -10,9 +10,10 @@ import useAddOrganisationUnitAncestors from './use-add-organisation-unit-ancesto
 global.IS_REACT_ACT_ENVIRONMENT = true
 
 const mockShowAlert = jest.fn()
+const mockHideAlert = jest.fn()
 jest.mock('@dhis2/app-runtime', () => ({
     ...jest.requireActual('@dhis2/app-runtime'),
-    useAlert: () => ({ show: mockShowAlert, hide: jest.fn() }),
+    useAlert: () => ({ show: mockShowAlert, hide: mockHideAlert }),
 }))
 
 const setup = (organisationUnits) => {
@@ -46,6 +47,7 @@ const setup = (organisationUnits) => {
 describe('useAddOrganisationUnitAncestors', () => {
     beforeEach(() => {
         mockShowAlert.mockClear()
+        mockHideAlert.mockClear()
     })
 
     it('adds the ancestors to each element in one request', async () => {
@@ -78,6 +80,14 @@ describe('useAddOrganisationUnitAncestors', () => {
         expect(elements).toEqual(outlierValues.slice(0, 1))
         expect(mockShowAlert).toHaveBeenCalledTimes(1)
         unmount()
+    })
+
+    it('hides the warning when the component unmounts', () => {
+        const { unmount } = setup(jest.fn())
+
+        expect(mockHideAlert).not.toHaveBeenCalled()
+        unmount()
+        expect(mockHideAlert).toHaveBeenCalledTimes(1)
     })
 
     it('does not make a request when there are no elements', async () => {
