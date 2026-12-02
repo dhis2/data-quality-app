@@ -15,7 +15,9 @@ import jsPageStyles from '../../PageStyles.js'
 
 const ElementRow = ({ element, onCheckboxToggle, onShowComment }) => (
     <TableRow>
-        <TableRowColumn>{element.dataElement}</TableRowColumn>
+        <TableRowColumn>
+            <span title={element.dataElement}>{element.dataElement}</span>
+        </TableRowColumn>
         <TableRowColumn
             title={formatHierarchy(
                 element.organisation,
